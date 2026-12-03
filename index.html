@@ -972,8 +972,8 @@ footer {
       <div class="eyebrow"><i></i><span id="heroEyebrowText">PROMO TERBATAS</span></div>
       <div class="hero-headline-marquee">
         <div class="hero-headline-track">
-          <h1 id="heroHeadline">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp.1 juta!</span></h1>
-          <div class="hero-headline-copy" aria-hidden="true">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp.1 juta!</span></div>
+          <h1 id="heroHeadline">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp 1 JUTA!</span></h1>
+          <div class="hero-headline-copy" aria-hidden="true">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp 1 JUTA!</span></div>
         </div>
       </div>
       <p class="hero-desc" id="heroDescription">
@@ -990,6 +990,37 @@ footer {
         <button type="submit">Cari</button>
       </form>
       <div class="promo-carousel" role="region" aria-label="Daftar promo, geser ke samping untuk melihat promo lainnya" tabindex="0">
+      <div class="promo-card promo-card-journal" aria-label="Promo jurnal skripsi: dari Rp100.000 menjadi Rp50.000">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Jurnal Skripsi</span>
+          </span>
+          <strong class="promo-title" data-expired-title="Pendampingan jurnal skripsi">Diskon pendampingan jurnal skripsi</strong>
+          <span class="promo-caption">Diskusikan kebutuhan artikelmu sebelum memesan.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
+          <ins class="promo-new-price text-decoration-none">Rp50.000</ins>
+          <div class="promo-price-compare">
+            <span>Harga Normal</span>
+            <del class="promo-old-price">Rp100.000</del>
+          </div>
+          <span class="promo-savings">HEMAT 50% · Rp50.000</span>
+          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
+            <span class="promo-countdown-title">Promo berakhir dalam</span>
+            <div class="promo-countdown-units">
+              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
+            </div>
+          </div>
+          <button type="button" class="promo-order-now" data-service-name="Artikel Jurnal Ilmiah">Order Now ↗</button>
+        </div>
+      </div>
       <div class="promo-card promo-card-sinta" aria-label="Promo jurnal SINTA 2: dari Rp8.000.000 menjadi Rp7.400.000">
         <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
         <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
@@ -1050,37 +1081,6 @@ footer {
             </div>
           </div>
           <button type="button" class="promo-order-now" data-service-name="Skripsi sampai ACC">Order Now ↗</button>
-        </div>
-      </div>
-      <div class="promo-card promo-card-journal" aria-label="Promo jurnal skripsi: dari Rp100.000 menjadi Rp50.000">
-        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
-        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
-        <div class="promo-content">
-          <span class="promo-label">
-            <span class="promo-dot rounded-circle"></span>
-            <span class="promo-label-text">Promo Jurnal Skripsi</span>
-          </span>
-          <strong class="promo-title" data-expired-title="Pendampingan jurnal skripsi">Diskon pendampingan jurnal skripsi</strong>
-          <span class="promo-caption">Diskusikan kebutuhan artikelmu sebelum memesan.</span>
-        </div>
-        <div class="promo-pricing">
-          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
-          <ins class="promo-new-price text-decoration-none">Rp50.000</ins>
-          <div class="promo-price-compare">
-            <span>Harga Normal</span>
-            <del class="promo-old-price">Rp100.000</del>
-          </div>
-          <span class="promo-savings">HEMAT 50% · Rp50.000</span>
-          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
-            <span class="promo-countdown-title">Promo berakhir dalam</span>
-            <div class="promo-countdown-units">
-              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
-              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
-              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
-              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
-            </div>
-          </div>
-          <button type="button" class="promo-order-now" data-service-name="Artikel Jurnal Ilmiah">Order Now ↗</button>
         </div>
       </div>
       </div>
@@ -1530,7 +1530,7 @@ function renderServices() {
             <p>${s.desc}</p>
             <div class="service-bottom">
               <div class="price">Mulai dari<strong>${s.price}</strong></div>
-              <button type="button" class="order-small" onclick="chooseService('${s.name.replace(/'/g,"\\'")}')">Pilih ↗</button>
+              <button type="button" class="order-small" onclick="chooseService('${s.name.replace(/'/g,"\\'")}')">Pilih</button>
             </div>
           </article>
         `).join("")}
