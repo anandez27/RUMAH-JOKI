@@ -131,16 +131,45 @@ button,input,select,textarea {font:inherit}
 }
 .hero-grid > div {width:100%;min-width:0}
 .eyebrow {
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 13px;border-radius:30px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
-  font-size:11px;font-weight:800;color:#f4f6f8;
-  letter-spacing:.5px;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:42px;padding:5px 8px 5px 7px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+  border:1px solid rgba(241,201,106,.4);
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:#fff;font-size:10px;font-weight:800;
+  letter-spacing:.8px;text-transform:uppercase;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
 }
-.eyebrow i {
-  width:7px;height:7px;background:#20a36a;
-  border-radius:50%;
+.eyebrow:hover {
+  transform:translateY(-2px);border-color:rgba(241,201,106,.8);
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
+  box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 0 3px rgba(241,201,106,.1);
+  color:#fff;
 }
+.eyebrow:focus-visible {outline:3px solid rgba(241,201,106,.7);outline-offset:4px}
+.eyebrow-status {
+  display:grid;place-items:center;width:27px;height:27px;flex:0 0 auto;
+  border:1px solid rgba(241,201,106,.25);border-radius:50%;
+  background:rgba(241,201,106,.12);
+}
+.eyebrow-status i {
+  width:8px;height:8px;border-radius:50%;background:#ffd45a;
+  box-shadow:0 0 0 4px rgba(255,212,90,.12);
+  animation:eyebrow-pulse 2.2s ease-in-out infinite;
+}
+.eyebrow-action {
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:28px;padding:0 9px;border-left:1px solid rgba(255,255,255,.18);
+  color:#f5d98d;font-size:9px;letter-spacing:.35px;white-space:nowrap;
+}
+.eyebrow-action span {font-size:13px;line-height:1}
+.promo-carousel {scroll-margin-top:100px}
+.eyebrow.is-inactive .eyebrow-status i {
+  background:#91a7b9;box-shadow:0 0 0 4px rgba(145,167,185,.12);animation:none;
+}
+.eyebrow.is-inactive .eyebrow-action {color:#d8e0e7}
+.eyebrow.is-inactive {border-color:rgba(255,255,255,.25)}
 .hero-headline-marquee {width:100%;min-width:0;max-width:100%;overflow:hidden}
 .hero-headline-track {
   display:flex;
@@ -157,11 +186,6 @@ button,input,select,textarea {font:inherit}
   white-space:nowrap;
 }
 .hero h1 span,.hero-headline-copy span {color:#e6c982}
-.hero-desc {
-  font-size:15px;color:#f2f5f8;
-  max-width:650px;line-height:1.9;margin:0 auto;text-align:center;
-}
-.hero-desc strong {color:#ffe08a;font-weight:800}
 .hero-search {
   display:flex;align-items:center;gap:8px;
   max-width:620px;min-height:68px;margin:26px auto 0;padding:7px;
@@ -334,6 +358,41 @@ button,input,select,textarea {font:inherit}
   transition:transform .2s,box-shadow .2s,filter .2s;
 }
 .promo-order-now:hover {transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 20px rgba(0,0,0,.26)}
+.promo-news {
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  background:#102337;
+  color:#fff;
+  border-bottom:1px solid rgba(241,183,53,.45);
+}
+.promo-news-label {
+  grid-row:1 / 3;
+  display:grid;place-items:center;
+  padding:12px;
+  background:#f1b735;color:#102337;
+  font-size:11px;font-weight:800;letter-spacing:1px;text-align:center;
+}
+.promo-news-row {
+  min-width:0;overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.promo-news-row:last-child {border-bottom:0}
+.promo-news-track {
+  display:flex;width:max-content;
+  animation:promo-news-left 34s linear infinite;
+}
+.promo-news-row:nth-child(3) .promo-news-track {animation-name:promo-news-right;animation-duration:39s}
+.promo-news-row:hover .promo-news-track {animation-play-state:paused}
+.promo-news-group {display:flex;align-items:center;flex:0 0 auto}
+.promo-news-item {
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:38px;padding:7px 22px;
+  color:#f5f7f9;font-size:12px;font-weight:600;white-space:nowrap;
+}
+.promo-news-item::before {
+  content:"";width:7px;height:7px;flex:0 0 auto;
+  border-radius:50%;background:#f1b735;
+}
 .wa-float {
   width:56px;height:56px;z-index:90;
   background:#25D366;color:#fff;
@@ -347,6 +406,11 @@ button,input,select,textarea {font:inherit}
   .promo-carousel > .promo-card {flex-basis:88%}
   .promo-card {grid-template-columns:1fr;gap:20px;padding:22px}
   .promo-pricing {border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:17px 0 0}
+}
+@media(max-width:540px) {
+  .promo-news {grid-template-columns:1fr}
+  .promo-news-label {grid-row:auto;padding:7px 12px;font-size:10px}
+  .promo-news-row:nth-child(3) {border-bottom:0}
 }
 /* FEATURED SERVICES */
 .featured-services {
@@ -876,6 +940,17 @@ footer {
   from {transform:translateX(-50%)}
   to {transform:translateX(0)}
 }
+@keyframes eyebrow-pulse {
+  50% {box-shadow:0 0 0 7px rgba(255,212,90,0)}
+}
+@keyframes promo-news-left {
+  from {transform:translateX(0)}
+  to {transform:translateX(-50%)}
+}
+@keyframes promo-news-right {
+  from {transform:translateX(-50%)}
+  to {transform:translateX(0)}
+}
 @keyframes decoration-turn {
   to {transform:rotate(360deg)}
 }
@@ -937,6 +1012,9 @@ footer {
     transition-duration:.01ms !important;
   }
   .reveal {opacity:1;translate:none}
+  .promo-news-track {width:100%;animation:none !important;transform:none !important}
+  .promo-news-group {flex-wrap:wrap;justify-content:center}
+  .promo-news-clone {display:none}
 }
 </style>
 </head>
@@ -965,22 +1043,55 @@ footer {
   </div>
 </header>
 
+<section class="promo-news" aria-label="Berita promo terbaru">
+  <div class="promo-news-label">PROMO TERKINI</div>
+  <div class="promo-news-row">
+    <div class="promo-news-track">
+      <div class="promo-news-group">
+        <span class="promo-news-item">Presentasi PowerPoint mulai Rp25.000</span>
+        <span class="promo-news-item">Diskon 50% pendampingan jurnal skripsi</span>
+        <span class="promo-news-item">Laporan Magang dan KKN hemat Rp100.000</span>
+        <span class="promo-news-item">Cek plagiasi dan pendampingan revisi mulai Rp15.000/file</span>
+      </div>
+      <div class="promo-news-group promo-news-clone" aria-hidden="true">
+        <span class="promo-news-item">Presentasi PowerPoint mulai Rp25.000</span>
+        <span class="promo-news-item">Diskon 50% pendampingan jurnal skripsi</span>
+        <span class="promo-news-item">Laporan Magang dan KKN hemat Rp100.000</span>
+        <span class="promo-news-item">Cek plagiasi dan pendampingan revisi mulai Rp15.000/file</span>
+      </div>
+    </div>
+  </div>
+  <div class="promo-news-row">
+    <div class="promo-news-track">
+      <div class="promo-news-group">
+        <span class="promo-news-item">Proposal Penelitian mulai Rp400.000</span>
+        <span class="promo-news-item">Publikasi jurnal SINTA 2 mulai Rp7.400.000</span>
+        <span class="promo-news-item">Pendampingan skripsi hemat Rp1 juta</span>
+      </div>
+      <div class="promo-news-group promo-news-clone" aria-hidden="true">
+        <span class="promo-news-item">Proposal Penelitian mulai Rp400.000</span>
+        <span class="promo-news-item">Publikasi jurnal SINTA 2 mulai Rp7.400.000</span>
+        <span class="promo-news-item">Pendampingan skripsi hemat Rp1 juta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow"><i></i><span id="heroEyebrowText">PROMO TERBATAS</span></div>
+      <a class="eyebrow" id="heroPromoLink" href="#promoCarousel">
+        <span class="eyebrow-status" aria-hidden="true"><i></i></span>
+        <span id="heroEyebrowText">PROMO TERBATAS</span>
+        <span class="eyebrow-action" id="heroEyebrowAction">Lihat promo <span aria-hidden="true">↗</span></span>
+      </a>
       <div class="hero-headline-marquee">
         <div class="hero-headline-track">
           <h1 id="heroHeadline">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp 1 JUTA!</span></h1>
           <div class="hero-headline-copy" aria-hidden="true">JOKI SKRIPSIMU SEKARANG, <span>HEMAT Rp 1 JUTA!</span></div>
         </div>
       </div>
-      <p class="hero-desc" id="heroDescription">
-        Selain <strong data-hero-promo-label>promo pendampingan Skripsi</strong>, tersedia juga bantuan
-        <strong>Artikel Jurnal SINTA 2, 3, 4, dan 5</strong> serta
-        <strong>berbagai tugas kuliah lainnya</strong>. Konsultasikan kebutuhanmu bersama RUMAH JOKI!
-      </p>
       <form class="hero-search" id="serviceSearchForm" role="search">
         <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
@@ -989,7 +1100,56 @@ footer {
         <input class="search-box" type="search" id="serviceSearch" aria-label="Cari layanan" placeholder="Cari makalah, skripsi, jurnal...">
         <button type="submit">Cari</button>
       </form>
-      <div class="promo-carousel" role="region" aria-label="Daftar promo, geser ke samping untuk melihat promo lainnya" tabindex="0">
+      <div class="promo-carousel" id="promoCarousel" role="region" aria-label="Daftar promo, geser ke samping untuk melihat promo lainnya" tabindex="0">
+      <div class="promo-card" aria-label="Promo Presentasi PowerPoint: dari Rp65.000 menjadi Rp25.000">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Presentasi PowerPoint</span>
+          </span>
+          <strong class="promo-title" data-expired-title="Desain presentasi PowerPoint">Presentasi PowerPoint</strong>
+          <span class="promo-caption">Desain slide presentasi yang rapi, menarik, dan mudah dipahami.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
+          <ins class="promo-new-price text-decoration-none">Rp25.000</ins>
+          <div class="promo-price-compare">
+            <span>Harga Normal</span>
+            <del class="promo-old-price">Rp65.000</del>
+          </div>
+          <span class="promo-savings">HEMAT Rp40.000</span>
+          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
+            <span class="promo-countdown-title">Promo berakhir dalam</span>
+            <div class="promo-countdown-units">
+              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
+            </div>
+          </div>
+          <button type="button" class="promo-order-now" data-service-name="Presentasi PowerPoint">Order Presentasi PPT</button>
+        </div>
+      </div>
+      <div class="promo-card" aria-label="Cek plagiasi dan pendampingan turunkan plagiasi mulai Rp15.000 per file">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Cek Plagiasi</span>
+          </span>
+          <strong class="promo-title">Cek &amp; Turunkan Plagiasi</strong>
+          <span class="promo-caption">Pemeriksaan similarity dan pendampingan perbaikan kutipan serta parafrasa secara etis. Hasil similarity mengikuti alat pemeriksa yang digunakan.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga mulai dari</span>
+          <ins class="promo-new-price text-decoration-none">Rp15.000</ins>
+          <span class="promo-savings">PER FILE</span>
+          <button type="button" class="promo-order-now" data-service-name="Cek Plagiasi dan Revisi Similarity">Konsultasi Sekarang ↗</button>
+        </div>
+      </div>
       <div class="promo-card promo-card-journal" aria-label="Promo jurnal skripsi: dari Rp100.000 menjadi Rp50.000">
         <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
         <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
@@ -1019,6 +1179,99 @@ footer {
             </div>
           </div>
           <button type="button" class="promo-order-now" data-service-name="Artikel Jurnal Ilmiah">Order Now ↗</button>
+        </div>
+      </div>
+      <div class="promo-card" aria-label="Promo laporan magang sampai ACC: dari Rp300.000 menjadi Rp200.000">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Laporan Magang</span>
+          </span>
+          <strong class="promo-title" data-expired-title="Pendampingan laporan magang sampai ACC">Laporan Magang sampai ACC</strong>
+          <span class="promo-caption">Pendampingan penyusunan laporan magang/PKL hingga ACC.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
+          <ins class="promo-new-price text-decoration-none">Rp200.000</ins>
+          <div class="promo-price-compare">
+            <span>Harga Normal</span>
+            <del class="promo-old-price">Rp300.000</del>
+          </div>
+          <span class="promo-savings">HEMAT Rp100.000</span>
+          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
+            <span class="promo-countdown-title">Promo berakhir dalam</span>
+            <div class="promo-countdown-units">
+              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
+            </div>
+          </div>
+          <button type="button" class="promo-order-now" data-service-name="Laporan Magang atau PKL">Order Laporan Magang</button>
+        </div>
+      </div>
+      <div class="promo-card" aria-label="Promo laporan KKN sampai ACC: dari Rp300.000 menjadi Rp200.000">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Laporan KKN</span>
+          </span>
+          <strong class="promo-title" data-expired-title="Pendampingan laporan KKN sampai ACC">Laporan KKN sampai ACC</strong>
+          <span class="promo-caption">Pendampingan penyusunan laporan kegiatan KKN hingga ACC.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
+          <ins class="promo-new-price text-decoration-none">Rp200.000</ins>
+          <div class="promo-price-compare">
+            <span>Harga Normal</span>
+            <del class="promo-old-price">Rp300.000</del>
+          </div>
+          <span class="promo-savings">HEMAT Rp100.000</span>
+          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
+            <span class="promo-countdown-title">Promo berakhir dalam</span>
+            <div class="promo-countdown-units">
+              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
+            </div>
+          </div>
+          <button type="button" class="promo-order-now" data-service-name="Laporan KKN">Order Laporan KKN</button>
+        </div>
+      </div>
+      <div class="promo-card" aria-label="Promo proposal penelitian sampai ACC: dari Rp500.000 menjadi Rp400.000">
+        <div class="promo-orbit promo-orbit-large" aria-hidden="true"></div>
+        <div class="promo-orbit promo-orbit-small" aria-hidden="true"></div>
+        <div class="promo-content">
+          <span class="promo-label">
+            <span class="promo-dot rounded-circle"></span>
+            <span class="promo-label-text">Promo Proposal Penelitian</span>
+          </span>
+          <strong class="promo-title" data-expired-title="Pendampingan proposal penelitian sampai ACC">Proposal Penelitian sampai ACC</strong>
+          <span class="promo-caption">Pendampingan penyusunan proposal penelitian hingga ACC.</span>
+        </div>
+        <div class="promo-pricing">
+          <span class="promo-price-kicker">Harga Spesial Sekarang</span>
+          <ins class="promo-new-price text-decoration-none">Rp400.000</ins>
+          <div class="promo-price-compare">
+            <span>Harga Normal</span>
+            <del class="promo-old-price">Rp500.000</del>
+          </div>
+          <span class="promo-savings">HEMAT Rp100.000</span>
+          <div class="promo-countdown" data-promo-countdown role="timer" aria-label="Waktu tersisa untuk promo">
+            <span class="promo-countdown-title">Promo berakhir dalam</span>
+            <div class="promo-countdown-units">
+              <div class="promo-countdown-unit"><strong data-countdown-days>0</strong><span>Hari</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-hours>00</strong><span>Jam</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-minutes>00</strong><span>Menit</span></div>
+              <div class="promo-countdown-unit"><strong data-countdown-seconds>00</strong><span>Detik</span></div>
+            </div>
+          </div>
+          <button type="button" class="promo-order-now" data-service-name="Proposal Penelitian ACC">Order Proposal Penelitian</button>
         </div>
       </div>
       <div class="promo-card promo-card-sinta" aria-label="Promo jurnal SINTA 2: dari Rp8.000.000 menjadi Rp7.400.000">
@@ -1381,9 +1634,9 @@ const services = [
   {name:"Artikel Jurnal Sinta 3",category:"tugas",icon:"search",tag:"Tugas Kuliah",desc:"Pendampingan membaca, memahami, dan mengulas artikel jurnal ilmiah.",price:"Rp 4.000.000"},
   {name:"Sinopsis sampai ACC",category:"tugas",icon:"book-check",tag:"Tugas Kuliah",desc:"Pendampingan memahami buku akademik dan menyusun ulasan kritis.",price:"Rp 100.000"},
   {name:"Daftar Isi Otomatis",category:"tugas",icon:"newspaper",tag:"Tugas Kuliah",desc:"Pendampingan menganalisis dan menyusun ulasan kritis artikel jurnal.",price:"Rp 10.000"},
-  {name:"Presentasi PowerPoint",category:"tugas",icon:"presentation",tag:"Presentasi",desc:"Desain slide presentasi yang rapi, menarik, dan mudah dipahami.",price:"Rp 25.000"},
+  {name:"Presentasi PowerPoint",category:"tugas",icon:"presentation",tag:"Presentasi",desc:"Desain slide presentasi yang rapi, menarik, dan mudah dipahami.",price:"Rp 65.000"},
   {name:"Proposal Kegiatan",category:"tugas",icon:"clipboard",tag:"Tugas Kuliah",desc:"Pendampingan penyusunan struktur dan penyuntingan proposal kegiatan.",price:"Rp 100.000"},
-  {name:"Proposal Penelitian ACC",category:"penelitian",icon:"flask",tag:"Penelitian",desc:"Konsultasi mengenai fokus penelitian, rumusan masalah, dan sistematika proposal.",price:"Rp 50.000",featuredOrder:3},
+  {name:"Proposal Penelitian ACC",category:"penelitian",icon:"flask",tag:"Penelitian",desc:"Konsultasi mengenai fokus penelitian, rumusan masalah, dan sistematika proposal.",price:"Rp 500.000",featuredOrder:3},
   {name:"Konsultasi Judul Penelitian",category:"penelitian",icon:"lightbulb",tag:"Penelitian",desc:"Diskusi ide, fokus, kelayakan, dan kebaruan topik penelitian.",price:"Rp 50.000"},
   {name:"Instrumen Penelitian",category:"penelitian",icon:"list-check",tag:"Penelitian",desc:"Pendampingan penyusunan kisi-kisi, pedoman wawancara, dan angket.",price:"Rp 50.000"},
   {name:"Analisis Data",category:"penelitian",icon:"chart",tag:"Penelitian",desc:"Bimbingan memahami teknik analisis data kualitatif maupun kuantitatif.",price:"Rp 50.000"},
@@ -1397,6 +1650,7 @@ const services = [
   {name:"RPPH atau RPPM PAUD",category:"pendidikan",icon:"blocks",tag:"Pendidikan",desc:"Pendampingan penyusunan perangkat pembelajaran untuk PAUD.",price:"Rp 25.000"},
   {name:"Laporan Magang atau PKL",category:"lainnya",icon:"building",tag:"Laporan",desc:"laporan magang, laporan praktik kerja lapangan (PKL),laporan  dan pemformatan laporan kegiatan.",price:"Rp 200.000",featuredOrder:2},
   {name:"Laporan KKN",category:"lainnya",icon:"sprout",tag:"Laporan",desc:"Pendampingan penyusunan laporan kegiatan KKN individu maupun kelompok.",price:"Rp 200.000"},
+  {name:"Cek Plagiasi dan Revisi Similarity",category:"lainnya",icon:"search",tag:"Cek Plagiasi",desc:"Pemeriksaan similarity serta pendampingan perbaikan kutipan dan parafrasa secara etis. Harga mulai Rp15.000 per file.",price:"Rp 15.000/file"},
   {name:"Laporan Observasi",category:"lainnya",icon:"eye",tag:"Laporan",desc:"Pendampingan penyusunan laporan hasil observasi dan dokumentasi kegiatan.",price:"Rp 50.000"},
   {name:"Daftar Pustaka dan Mendeley",category:"lainnya",icon:"library",tag:"Referensi",desc:"Pendampingan mengelola referensi, sitasi, dan daftar pustaka.",price:"Rp 35.000"},
   {name:"Pencarian Referensi",category:"lainnya",icon:"compass",tag:"Referensi",desc:"Bantuan menemukan buku, artikel, dan sumber ilmiah yang relevan.",price:"Rp 35.000"},
@@ -1611,7 +1865,8 @@ document.getElementById("catalogSearchForm").addEventListener("submit", event =>
 });
 
 const promoDeadline = new Date("2027-01-01T12:00:00+07:00").getTime();
-const promoCards = [...document.querySelectorAll(".promo-card")];
+const promoCards = [...document.querySelectorAll(".promo-card")]
+  .filter(card => card.querySelector("[data-promo-countdown]"));
 
 function expirePromos() {
   promoCards.forEach(card => {
@@ -1632,7 +1887,9 @@ function expirePromos() {
   });
 
   document.getElementById("heroEyebrowText").textContent = "LAYANAN AKADEMIK";
-  document.querySelector("[data-hero-promo-label]").textContent = "pendampingan Skripsi";
+  document.getElementById("heroPromoLink").href = "#layanan";
+  document.getElementById("heroPromoLink").classList.add("is-inactive");
+  document.getElementById("heroEyebrowAction").textContent = "Jelajahi layanan";
   document.getElementById("heroHeadline").textContent = "Pendampingan Akademik untuk Kebutuhanmu";
   document.querySelector(".hero-headline-copy").textContent = "Pendampingan Akademik untuk Kebutuhanmu";
 }
