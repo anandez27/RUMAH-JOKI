@@ -680,15 +680,12 @@ button,input,select,textarea {font:inherit}
   backdrop-filter:blur(12px);
   transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;
   display:flex;flex-direction:column;min-width:0;min-height:270px;
-  animation:card-enter .5s both;
 }
 .service-card::before {
   content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:3px;
   background:linear-gradient(90deg,transparent,#f1c96a,transparent);
   opacity:.8;
 }
-.service-card:nth-child(3n + 2) {animation-delay:.06s}
-.service-card:nth-child(3n) {animation-delay:.12s}
 .service-card:hover {
   transform:translateY(-6px);
   background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.065));
@@ -704,6 +701,12 @@ button,input,select,textarea {font:inherit}
   transition:transform .25s;
 }
 .service-card:hover .service-icon {transform:rotate(-5deg) scale(1.06)}
+.service-card.is-visible .service-icon {animation:service-icon-enter .5s cubic-bezier(.2,.7,.2,1) both}
+.service-card .service-word {display:inline-block;opacity:0;translate:0 .45em}
+.service-card.is-visible .service-word {
+  animation:service-word-enter .38s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay:var(--word-delay,0ms);
+}
 .service-icon svg {width:23px;height:23px;display:block}
 .service-icon svg * {vector-effect:non-scaling-stroke}
 .service-tag {
@@ -954,9 +957,12 @@ footer {
 @keyframes decoration-turn {
   to {transform:rotate(360deg)}
 }
-@keyframes card-enter {
-  from {opacity:0;transform:translateY(14px)}
-  to {opacity:1;transform:translateY(0)}
+@keyframes service-icon-enter {
+  from {opacity:0;scale:.78;translate:0 9px}
+  to {opacity:1;scale:1;translate:0 0}
+}
+@keyframes service-word-enter {
+  to {opacity:1;translate:0 0}
 }
 @keyframes wa-pulse {
   0%,100% {box-shadow:0 8px 25px rgba(0,0,0,.16)}
@@ -1012,6 +1018,8 @@ footer {
     transition-duration:.01ms !important;
   }
   .reveal {opacity:1;translate:none}
+  .service-card .service-word {opacity:1;translate:none;animation:none !important}
+  .service-card.is-visible .service-icon {animation:none !important}
   .promo-news-track {width:100%;animation:none !important;transform:none !important}
   .promo-news-group {flex-wrap:wrap;justify-content:center}
   .promo-news-clone {display:none}
@@ -1701,6 +1709,8 @@ const catalogSearch = document.getElementById("catalogSearch");
 const empty = document.getElementById("emptyState");
 const resultCount = document.getElementById("resultCount");
 const select = document.getElementById("layananPilihan");
+let revealObserver = null;
+const pendingRevealTargets = new Set();
 let activeCategory = "semua";
 const serviceCategoryLabels = {
   tugas:"Tugas Kuliah",
@@ -1710,6 +1720,51 @@ const serviceCategoryLabels = {
   desain:"Desain",
   lainnya:"Lainnya"
 };
+
+function prepareServiceCard(card) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement.closest(".service-tag,h4,p,.price,.order-small")
+        ? NodeFilter.FILTER_ACCEPT
+        : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  let wordIndex = 0;
+  textNodes.forEach(node => {
+    const fragment = document.createDocumentFragment();
+    node.nodeValue.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
+        return;
+      }
+
+      const word = document.createElement("span");
+      word.className = "service-word";
+      word.style.setProperty("--word-delay", `${150 + wordIndex * 28}ms`);
+      wordIndex += 1;
+      word.textContent = part;
+      fragment.appendChild(word);
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+}
+
+function registerRevealTarget(target) {
+  target.classList.add("reveal");
+  if (revealObserver) revealObserver.observe(target);
+  else pendingRevealTargets.add(target);
+}
+
+function unregisterServiceCards() {
+  grid.querySelectorAll(".service-card").forEach(card => {
+    if (revealObserver) revealObserver.unobserve(card);
+    pendingRevealTargets.delete(card);
+  });
+}
 
 function renderFeaturedServices() {
   const featuredServices = services
@@ -1764,6 +1819,7 @@ function renderServices() {
     }))
     .filter(group => group.services.length);
 
+  unregisterServiceCards();
   grid.innerHTML = groupedServices.map(group => `
     <section class="service-group">
       <div class="service-group-heading">
@@ -1793,6 +1849,10 @@ function renderServices() {
 
   empty.style.display = filtered.length ? "none" : "block";
   resultCount.textContent = `Menampilkan ${filtered.length} dari ${services.length} layanan`;
+  grid.querySelectorAll(".service-card").forEach(card => {
+    prepareServiceCard(card);
+    registerRevealTarget(card);
+  });
 }
 
 function chooseService(name) {
@@ -1925,7 +1985,7 @@ const revealTargets = document.querySelectorAll(
   ".hero-grid > *, .featured-service-card, .story-grid > *, .section-heading, .service-toolbar, .order-info, .order-form, .faq-item, .cta-box"
 );
 if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
@@ -1937,8 +1997,11 @@ if ("IntersectionObserver" in window) {
     target.classList.add("reveal");
     revealObserver.observe(target);
   });
+  pendingRevealTargets.forEach(target => revealObserver.observe(target));
+  pendingRevealTargets.clear();
 } else {
-  revealTargets.forEach(target => target.classList.add("reveal", "is-visible"));
+  [...revealTargets, ...pendingRevealTargets].forEach(target => target.classList.add("reveal", "is-visible"));
+  pendingRevealTargets.clear();
 }
 
 const documentInput = document.getElementById("dokumen");
